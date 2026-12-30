@@ -26,6 +26,17 @@ python -m pip install torch==2.8.0 transformers==4.57.6 numpy scipy rdkit scikit
 
 The commands below use the [PRISM](https://doi.org/10.5281/zenodo.23600371) source tree (`PRISM/spect2mol/model.py`), its vocabulary and checkpoint, and the [NMRTrans](https://doi.org/10.1145/3770855.3818935) C–H–Formula checkpoint.
 
+Place PRISM’s `spec2mol_best.pt` in `pretrained/` and extract the model weights, configuration and tokenizer for retrieval.
+
+```bash
+python - <<'PY'
+import torch
+
+ckpt = torch.load("pretrained/spec2mol_best.pt", map_location="cpu", weights_only=True)
+torch.save({k: ckpt[k] for k in ("model", "cfg", "tokenizer")}, "pretrained/spec2mol_inference.pt")
+PY
+```
+
 ## Inputs
 
 | Input | Format | Contents |
